@@ -6,7 +6,7 @@ Your system should expose a simple API endpoint (for example /search) that we ca
 
 ## API
 
-Use the GET /messages endpoint described in Swagger:
+Use the `GET /messages` endpoint described in Swagger:
 👉 https://november7-730026606190.europe-west1.run.app/docs#/default/get_messages_messages__get
 
 ## Requirements
