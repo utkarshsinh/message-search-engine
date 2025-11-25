@@ -2,6 +2,19 @@
 
 A high-performance search engine API built with FastAPI.
 
+## 🚀 Live Deployment
+
+**Deployed URL**: https://message-search-engine-production.up.railway.app
+
+- **API Endpoint**: https://message-search-engine-production.up.railway.app/search
+- **API Documentation**: https://message-search-engine-production.up.railway.app/docs
+- **Status**: ✅ Live and operational
+
+### Quick Test
+```bash
+curl "https://message-search-engine-production.up.railway.app/search?q=ticket&limit=5"
+```
+
 ## Setup & Running
 
 1.  **Install Dependencies**:
@@ -68,5 +81,13 @@ The current in-memory implementation likely already achieves <30ms processing ti
 
 **Example**:
 ```bash
+# Local
 curl "http://localhost:8000/search?q=ticket&limit=5"
+
+# Production
+curl "https://message-search-engine-production.up.railway.app/search?q=ticket&limit=5"
 ```
+
+## Deployment
+
+This application is deployed on Railway. See `DEPLOYMENT_EXPLANATION.md` for details on how it was deployed.
