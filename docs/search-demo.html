@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Message Search API · Utkarsh Sinh</title><style>
+:root{--ink:#132746;--text:#263d59;--muted:#55657e;--accent:#2257ca;--line:#d7e0ec;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{background:#f1f5fb;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0}
+main{max-width:1152px;margin:0 auto;padding:42px 32px 28px}
+header,footer,.request,.path,.bar,.metadata,.summary{display:flex;align-items:center;gap:12px}
+header{gap:17px;margin:0 0 30px}
+.logo{width:56px;height:56px;flex:none;display:grid;place-items:center;background:var(--accent);border-radius:16px}
+.logo svg{width:70%}
+h1,h2,p,ul,pre{margin:0}
+h1{font-size:clamp(25px,3.4vw,34px);font-weight:680;line-height:1.25;letter-spacing:-.04em}
+header p{color:var(--muted);font-size:15px;margin-top:3px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend,.choice{font-size:14px}
+legend{padding:0;color:var(--muted);margin:0 0 8px;font-weight:600}
+.choice{display:inline-block;padding:9px 15px;background:white;border:1px solid #c5d2e4;border-radius:9px;cursor:pointer;margin:0 6px 8px 0;color:var(--text);font-weight:600;line-height:22px}
+.choice:hover{border-color:var(--accent);color:var(--accent)}
+input{position:absolute;width:1px;height:1px;opacity:0}
+input:checked+.choice{background:var(--ink);color:white;border-color:var(--ink)}
+input:focus-visible+.choice,pre:focus-visible{outline:3px solid #5297ee;outline-offset:2px}
+article{display:none;margin-top:12px;background:white;border:1px solid #cbd7e5;box-shadow:0 4px 10px #12366006,0 12px 30px #12366008;border-radius:16px;overflow:hidden}
+.request,.bar,footer,.summary{justify-content:space-between}
+.request{padding:18px 26px;background:#fbfcff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.path{font:15px/1.6 var(--mono);overflow-wrap:anywhere}
+.path strong,.status{font:700 13px/1.6 var(--mono)}
+.path strong{color:var(--accent)}
+.status{padding:3px 10px;border-radius:6px}
+.success{background:#ddf6ed;color:#086044}
+.error{background:#ffebdf;color:#953221}
+.split{display:grid;grid-template-columns:1fr 1fr}
+section{min-width:0;padding:26px 28px}
+h2{font-size:20px;line-height:1.4;letter-spacing:-.025em}
+.summary span,.metadata time{font-size:13px;color:var(--muted)}
+ul{list-style:none;padding:0}
+li{display:grid;grid-template-columns:36px auto;gap:13px;padding:23px 0;overflow-wrap:anywhere}
+li + li{border-top:1px solid var(--line)}
+.avatar{height:36px;display:grid;place-items:center;border-radius:50%;font-size:15px;font-weight:700}
+.t0{color:#255db9;background:#e1edff}.t1{color:#6847a1;background:#eee8ff}
+.t2{color:#19745e;background:#dbf5e9}.t3{color:#924b19;background:#fbe8d2}
+.metadata{gap:2px 12px;flex-wrap:wrap}
+li p,.empty p{color:var(--text);margin-top:4px;line-height:1.55}
+mark{background:#ffeb9e;border-radius:3px;color:#3f3719}
+.empty{padding:16px 0 26px}
+aside{border-left:3px solid #75a1f4;padding:2px 0 2px 14px;color:var(--muted);font-size:14px;max-width:48ch;margin-top:4px}
+.raw{background:#11243e;color:#f6f9ff}
+.bar{margin-bottom:16px}
+.bar h2{font-size:16px;letter-spacing:-.01em;font-weight:600}
+.bar span{color:#b7cce2;font:13px var(--mono)}
+code{font-family:var(--mono)}
+pre{font:13px/1.55 var(--mono);color:#c0cfe3;white-space:pre-wrap;overflow-wrap:anywhere;max-height:445px;overflow:auto;scrollbar-color:#596f8c #142841}
+.prop{color:#9dccff}.value{color:#97e5cc}.number{color:#ffce85}
+footer{flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:13px}
+footer code{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:800px){main{max-width:660px;padding:26px 20px}header{margin-bottom:22px}.split{display:block}section,.request{padding:20px}.raw pre{max-height:none}}
+@media(max-width:520px){main{padding:20px 14px}.logo{width:39px;height:39px;border-radius:11px}header{gap:11px;align-items:flex-start}.logo{margin-top:2px}header p{font-size:14px}.choice{font-size:13px;padding:10px 11px;margin-right:5px}section,.request{padding:17px}.path{font-size:13px;gap:8px}li{gap:10px;grid-template-columns:30px auto;padding:18px 0}.avatar{height:30px}.metadata{font-size:15px}li p{font-size:15px}pre{font-size:12px}footer{gap:4px}h2{font-size:18px}}
+@media print{body{background:white}main{padding:0}label.choice,input,legend{display:none}article{display:block;break-before:page}article:first-of-type{break-before:auto}.raw,.raw *{color:#111;background:white}pre{max-height:none}}
+#choice0:checked ~ #example0 {display:block}
+#choice1:checked ~ #example1 {display:block}
+#choice2:checked ~ #example2 {display:block}
+#choice3:checked ~ #example3 {display:block}
+#choice4:checked ~ #example4 {display:block}
+#choice5:checked ~ #example5 {display:block}
+</style></head>
+<body><main>
+<header><div class="logo"><svg aria-hidden="true" viewBox="0 0 40 40" stroke="white" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M16 26H12L5 32V10a4 4 0 0 1 4-4h19a4 4 0 0 1 4 4v4M11 13h11m-11 6h5"/><circle cx="26" cy="24" r="7"/><path d="m31 29 5 5"/></svg></div>
+<div><h1>Message Search API</h1><p>Explore recorded FastAPI responses from a set of synthetic messages.</p></div></header>
+<fieldset><legend>Choose a request</legend><input type="radio" name="case" id="choice0" aria-controls="example0" checked><label class="choice" for="choice0">Ticket search</label><input type="radio" name="case" id="choice1" aria-controls="example1" ><label class="choice" for="choice1">Next page</label><input type="radio" name="case" id="choice2" aria-controls="example2" ><label class="choice" for="choice2">By sender</label><input type="radio" name="case" id="choice3" aria-controls="example3" ><label class="choice" for="choice3">No matches</label><input type="radio" name="case" id="choice4" aria-controls="example4" ><label class="choice" for="choice4">Invalid limit</label><input type="radio" name="case" id="choice5" aria-controls="example5" ><label class="choice" for="choice5">Source offline</label>
+<article id="example0" aria-label="Ticket search">
+      <div class="request"><div class="path"><strong>GET</strong><code>/search?q=ticket&amp;limit=2</code></div>
+      <span class="status success">200 OK</span></div>
+      <div class="split">
+      <section class="response"><div class="summary"><h2>1–2 of 3 results</h2><span>Page 1 of 2</span></div><ul><li>
+    <div aria-hidden="true" class="avatar t1">M</div>
+    <div><div class="metadata"><b>Mira</b><time datetime="2025-06-12T09:00:00+00:00">Jun 12, 09:00 UTC</time></div>
+    <p>I opened a <mark>ticket</mark> for the checkout timeout.</p></div>
+    </li><li>
+    <div aria-hidden="true" class="avatar t2">N</div>
+    <div><div class="metadata"><b>Noor</b><time datetime="2025-06-12T09:15:00+00:00">Jun 12, 09:15 UTC</time></div>
+    <p><mark>Ticket</mark> 42 now includes the failing test.</p></div>
+    </li></ul><aside>The search checks both the sender and the message. Capitalization doesn’t affect the match.</aside></section>
+      <section class="raw"><div class="bar"><h2>Response body</h2><span>JSON</span></div>
+      <pre tabindex="0" aria-label="Response JSON"><code>{
+  <span class="prop">&quot;total&quot;</span>: <span class="number">3</span>,
+  <span class="prop">&quot;page&quot;</span>: <span class="number">1</span>,
+  <span class="prop">&quot;limit&quot;</span>: <span class="number">2</span>,
+  <span class="prop">&quot;items&quot;</span>: [
+    {
+      <span class="prop">&quot;id&quot;</span>: <span class="value">&quot;m1&quot;</span>,
+      <span class="prop">&quot;user_id&quot;</span>: <span class="value">&quot;u1&quot;</span>,
+      <span class="prop">&quot;user_name&quot;</span>: <span class="value">&quot;Mira&quot;</span>,
+      <span class="prop">&quot;timestamp&quot;</span>: <span class="value">&quot;2025-06-12T09:00:00Z&quot;</span>,
+      <span class="prop">&quot;message&quot;</span>: <span class="value">&quot;I opened a ticket for the checkout timeout.&quot;</span>
+    },
+    {
+      <span class="prop">&quot;id&quot;</span>: <span class="value">&quot;m3&quot;</span>,
+      <span class="prop">&quot;user_id&quot;</span>: <span class="value">&quot;u3&quot;</span>,
+      <span class="prop">&quot;user_name&quot;</span>: <span class="value">&quot;Noor&quot;</span>,
+      <span class="prop">&quot;timestamp&quot;</span>: <span class="value">&quot;2025-06-12T09:15:00Z&quot;</span>,
+      <span class="prop">&quot;message&quot;</span>: <span class="value">&quot;Ticket 42 now includes the failing test.&quot;</span>
+    }
+  ]
+}</code></pre></section>
+      </div></article><article id="example1" aria-label="Next page">
+      <div class="request"><div class="path"><strong>GET</strong><code>/search?q=ticket&amp;limit=2&amp;page=2</code></div>
+      <span class="status success">200 OK</span></div>
+      <div class="split">
+      <section class="response"><div class="summary"><h2>3 of 3 results</h2><span>Page 2 of 2</span></div><ul><li>
+    <div aria-hidden="true" class="avatar t1">K</div>
+    <div><div class="metadata"><b>Kai</b><time datetime="2025-06-12T09:30:00+00:00">Jun 12, 09:30 UTC</time></div>
+    <p>Closing the <mark>ticket</mark> after the rollout.</p></div>
+    </li></ul><aside>This page skips the first 2 matches. The total counts results across all pages.</aside></section>
+      <section class="raw"><div class="bar"><h2>Response body</h2><span>JSON</span></div>
+      <pre tabindex="0" aria-label="Response JSON"><code>{
+  <span class="prop">&quot;total&quot;</span>: <span class="number">3</span>,
+  <span class="prop">&quot;page&quot;</span>: <span class="number">2</span>,
+  <span class="prop">&quot;limit&quot;</span>: <span class="number">2</span>,
+  <span class="prop">&quot;items&quot;</span>: [
+    {
+      <span class="prop">&quot;id&quot;</span>: <span class="value">&quot;m5&quot;</span>,
+      <span class="prop">&quot;user_id&quot;</span>: <span class="value">&quot;u2&quot;</span>,
+      <span class="prop">&quot;user_name&quot;</span>: <span class="value">&quot;Kai&quot;</span>,
+      <span class="prop">&quot;timestamp&quot;</span>: <span class="value">&quot;2025-06-12T09:30:00Z&quot;</span>,
+      <span class="prop">&quot;message&quot;</span>: <span class="value">&quot;Closing the ticket after the rollout.&quot;</span>
+    }
+  ]
+}</code></pre></section>
+      </div></article><article id="example2" aria-label="By sender">
+      <div class="request"><div class="path"><strong>GET</strong><code>/search?q=MIRA</code></div>
+      <span class="status success">200 OK</span></div>
+      <div class="split">
+      <section class="response"><div class="summary"><h2>2 results</h2><span>Page 1 of 1</span></div><ul><li>
+    <div aria-hidden="true" class="avatar t1">M</div>
+    <div><div class="metadata"><b><mark>Mira</mark></b><time datetime="2025-06-12T09:00:00+00:00">Jun 12, 09:00 UTC</time></div>
+    <p>I opened a ticket for the checkout timeout.</p></div>
+    </li><li>
+    <div aria-hidden="true" class="avatar t1">M</div>
+    <div><div class="metadata"><b><mark>Mira</mark></b><time datetime="2025-06-12T09:24:00+00:00">Jun 12, 09:24 UTC</time></div>
+    <p>Checkout passed on the staging build.</p></div>
+    </li></ul><aside>A sender’s name can match even when the message text doesn’t.</aside></section>
+      <section class="raw"><div class="bar"><h2>Response body</h2><span>JSON</span></div>
+      <pre tabindex="0" aria-label="Response JSON"><code>{
+  <span class="prop">&quot;total&quot;</span>: <span class="number">2</span>,
+  <span class="prop">&quot;page&quot;</span>: <span class="number">1</span>,
+  <span class="prop">&quot;limit&quot;</span>: <span class="number">10</span>,
+  <span class="prop">&quot;items&quot;</span>: [
+    {
+      <span class="prop">&quot;id&quot;</span>: <span class="value">&quot;m1&quot;</span>,
+      <span class="prop">&quot;user_id&quot;</span>: <span class="value">&quot;u1&quot;</span>,
+      <span class="prop">&quot;user_name&quot;</span>: <span class="value">&quot;Mira&quot;</span>,
+      <span class="prop">&quot;timestamp&quot;</span>: <span class="value">&quot;2025-06-12T09:00:00Z&quot;</span>,
+      <span class="prop">&quot;message&quot;</span>: <span class="value">&quot;I opened a ticket for the checkout timeout.&quot;</span>
+    },
+    {
+      <span class="prop">&quot;id&quot;</span>: <span class="value">&quot;m4&quot;</span>,
+      <span class="prop">&quot;user_id&quot;</span>: <span class="value">&quot;u1&quot;</span>,
+      <span class="prop">&quot;user_name&quot;</span>: <span class="value">&quot;Mira&quot;</span>,
+      <span class="prop">&quot;timestamp&quot;</span>: <span class="value">&quot;2025-06-12T09:24:00Z&quot;</span>,
+      <span class="prop">&quot;message&quot;</span>: <span class="value">&quot;Checkout passed on the staging build.&quot;</span>
+    }
+  ]
+}</code></pre></section>
+      </div></article><article id="example3" aria-label="No matches">
+      <div class="request"><div class="path"><strong>GET</strong><code>/search?q=unicorn</code></div>
+      <span class="status success">200 OK</span></div>
+      <div class="split">
+      <section class="response"><h2>No matches</h2><div class="empty"><p>No message or sender contains <strong>“unicorn”</strong>.</p></div><aside>The request succeeded. The API returned an empty list.</aside></section>
+      <section class="raw"><div class="bar"><h2>Response body</h2><span>JSON</span></div>
+      <pre tabindex="0" aria-label="Response JSON"><code>{
+  <span class="prop">&quot;total&quot;</span>: <span class="number">0</span>,
+  <span class="prop">&quot;page&quot;</span>: <span class="number">1</span>,
+  <span class="prop">&quot;limit&quot;</span>: <span class="number">10</span>,
+  <span class="prop">&quot;items&quot;</span>: []
+}</code></pre></section>
+      </div></article><article id="example4" aria-label="Invalid limit">
+      <div class="request"><div class="path"><strong>GET</strong><code>/search?limit=101</code></div>
+      <span class="status error">422 Unprocessable Entity</span></div>
+      <div class="split">
+      <section class="response"><h2>Invalid request</h2><div class="empty"><p><code>limit</code> &nbsp;Input should be less than or equal to 100</p></div><aside>FastAPI validates query parameters before running a search.</aside></section>
+      <section class="raw"><div class="bar"><h2>Response body</h2><span>JSON</span></div>
+      <pre tabindex="0" aria-label="Response JSON"><code>{
+  <span class="prop">&quot;detail&quot;</span>: [
+    {
+      <span class="prop">&quot;type&quot;</span>: <span class="value">&quot;less_than_equal&quot;</span>,
+      <span class="prop">&quot;loc&quot;</span>: [
+        <span class="value">&quot;query&quot;</span>,
+        <span class="value">&quot;limit&quot;</span>
+      ],
+      <span class="prop">&quot;msg&quot;</span>: <span class="value">&quot;Input should be less than or equal to 100&quot;</span>,
+      <span class="prop">&quot;input&quot;</span>: <span class="value">&quot;101&quot;</span>,
+      <span class="prop">&quot;ctx&quot;</span>: {
+        <span class="prop">&quot;le&quot;</span>: <span class="number">100</span>
+      }
+    }
+  ]
+}</code></pre></section>
+      </div></article><article id="example5" aria-label="Source offline">
+      <div class="request"><div class="path"><strong>GET</strong><code>/search?q=ticket</code></div>
+      <span class="status error">503 Service Unavailable</span></div>
+      <div class="split">
+      <section class="response"><h2>Service Unavailable</h2><div class="empty"><p>Message data unavailable</p></div><aside>This test simulates an unavailable data source. Compare the 503 response with the successful search under “No matches”.</aside></section>
+      <section class="raw"><div class="bar"><h2>Response body</h2><span>JSON</span></div>
+      <pre tabindex="0" aria-label="Response JSON"><code>{
+  <span class="prop">&quot;detail&quot;</span>: <span class="value">&quot;Message data unavailable&quot;</span>
+}</code></pre></section>
+      </div></article>
+</fieldset><footer><span>Utkarsh Sinh</span><code>utkarshsinh/message-search-engine</code></footer>
+</main></body></html>

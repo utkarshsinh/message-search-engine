@@ -7,7 +7,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy application code
-COPY main.py .
+COPY main.py demo.json ./
 
 # Expose port (Cloud Run uses 8080, but can be overridden)
 EXPOSE 8080
