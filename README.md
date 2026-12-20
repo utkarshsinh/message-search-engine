@@ -2,6 +2,10 @@
 
 Search messages by text or sender with a small FastAPI service. Try the five fictional messages in [demo.json](demo.json) to see how matching, pagination and errors work without contacting an external API.
 
+![Search for ticket returning two messages on the first page alongside the JSON response](docs/search-demo.png)
+
+For a quick tour, download [search-demo.html](docs/search-demo.html) and open it in a browser. It shows six recorded API responses, including a simulated outage. It runs offline without scripts.
+
 ## Run the demo
 
 From the repository root, use Python 3.11 or newer. The initial package installation requires access to a package index.
