@@ -1,0 +1,9 @@
+{
+  "items": [
+    {"id":"m1","user_id":"u1","user_name":"Mira","timestamp":"2025-06-12T09:00:00Z","message":"I opened a ticket for the checkout timeout."},
+    {"id":"m2","user_id":"u2","user_name":"Kai","timestamp":"2025-06-12T09:08:00Z","message":"The retry fix is ready for review."},
+    {"id":"m3","user_id":"u3","user_name":"Noor","timestamp":"2025-06-12T09:15:00Z","message":"Ticket 42 now includes the failing test."},
+    {"id":"m4","user_id":"u1","user_name":"Mira","timestamp":"2025-06-12T09:24:00Z","message":"Checkout passed on the staging build."},
+    {"id":"m5","user_id":"u2","user_name":"Kai","timestamp":"2025-06-12T09:30:00Z","message":"Closing the ticket after the rollout."}
+  ]
+}
